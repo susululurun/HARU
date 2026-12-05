@@ -42,18 +42,13 @@ jobs:
       - name: Extract Project
         run: unzip -o HARU-Android-Project.zip
 
-      - name: Fix Java and Kotlin JVM Targets
+      - name: Fix Kotlin JVM Target
         run: |
           cat >> haru/app/build.gradle.kts <<'EOF'
 
-          tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
-              sourceCompatibility = "17"
-              targetCompatibility = "17"
-          }
-
           tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
               kotlinOptions {
-                  jvmTarget = "17"
+                  jvmTarget = "1.8"
               }
           }
           EOF
