@@ -41,7 +41,7 @@ jobs:
 
       - name: Build APK
         run: |
-          unzip -o HARU-Android-Project-build-ready.zip
+          unzip -o HARU-Android-Project.zip
           cd haru
           gradle assembleDebug
 
