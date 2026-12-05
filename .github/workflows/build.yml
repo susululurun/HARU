@@ -40,7 +40,20 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Project
-        run: unzip -o HARU-Android-Refresh.zip
+        run: |
+          unzip -o HARU-Android-Refresh.zip
+          if [ -d "HARU-Android-Refresh/haru" ]; then
+            mv HARU-Android-Refresh/haru ./haru
+          elif [ -d "HARU-Android-Refresh" ]; then
+            mv HARU-Android-Refresh ./haru
+          fi
+
+      - name: Check Project Files
+        run: |
+          echo "Checking project structure..."
+          ls -la
+          ls -la haru
+          test -f haru/app/build.gradle.kts
 
       - name: Fix Kotlin JVM Target
         run: |
