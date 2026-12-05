@@ -40,7 +40,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Project
-        run: unzip -o HARU-Android-Project.zip
+        run: unzip -o HARU-Android-Refresh.zip
 
       - name: Fix Kotlin JVM Target
         run: |
